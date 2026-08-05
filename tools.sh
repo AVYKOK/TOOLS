@@ -1966,202 +1966,193 @@ linux_Settings() {
 			  remove iptables-persistent ufw firewalld iptables-services > /dev/null 2>&1
 			  echo "端口已全部开放"
 			  ;;
-		  6)
-			root_use
-			send_stats "修改SSH端口"
+		  4)
+			  set_dns_ui
+			  ;; 
+		  5)
+			 root_use
+			 send_stats "设置v4/v6优先级"
+			 while true; do
+			 clear
+			 echo "设置v4/v6优先级"
+			 echo "------------------------"
+			 local ipv6_disabled=$(sysctl -n net.ipv6.conf.all.disable_ipv6)
 
-			while true; do
-				clear
-				sed -i 's/#Port/Port/' /etc/ssh/sshd_config
+			 if [ "$ipv6_disabled" -eq 1 ]; then
+			 echo -e "当前网络优先级设置: ${gl_huang}IPv4${gl_bai} 优先"
+			 else
+			 echo -e "当前网络优先级设置: ${gl_huang}IPv6${gl_bai} 优先"
+			 fi
+			 echo ""
+			 echo "------------------------"
+			 echo "1. IPv4 优先          2. IPv6 优先          3. IPv6 修复工具"
+			 echo "------------------------"
+			 echo "0. 返回上一级选单"
+			 echo "------------------------"
+			 read -e -p "选择优先的网络: " choice
+
+			 case $choice in
+			 1)
+			 sysctl -w net.ipv6.conf.all.disable_ipv6=1 > /dev/null 2>&1
+			 echo "已切换为 IPv4 优先"
+			 send_stats "已切换为 IPv4 优先"
+			 ;;
+			 2)
+			 sysctl -w net.ipv6.conf.all.disable_ipv6=0 > /dev/null 2>&1
+			 echo "已切换为 IPv6 优先"
+			 send_stats "已切换为 IPv6 优先"
+			 ;;
+
+			 3)
+			 clear
+			 bash <(curl -L -s jhb.ovh/jb/v6.sh)
+			 echo "该功能由jhb大神提供，感谢他！"
+			 send_stats "ipv6修复"
+			 ;;
+
+			 *)
+			 break
+			 ;;
+
+			 esac
+			 done
+			 ;; 
+		  6)
+			 root_use
+			 send_stats "修改SSH端口"
+             while true; do
+			 clear
+			 sed -i 's/#Port/Port/' /etc/ssh/sshd_config
 
 				# 读取当前的 SSH 端口号
-				local current_port=$(grep -E '^ *Port [0-9]+' /etc/ssh/sshd_config | awk '{print $2}')
+			 local current_port=$(grep -E '^ *Port [0-9]+' /etc/ssh/sshd_config | awk '{print $2}')
 
 				# 打印当前的 SSH 端口号
-				echo -e "当前的 SSH 端口号是:  ${gl_huang}$current_port ${gl_bai}"
+			 echo -e "当前的 SSH 端口号是:  ${gl_huang}$current_port ${gl_bai}"
 
-				echo "------------------------"
-				echo "端口号范围1到65535之间的数字。（输入0退出）"
+			 echo "------------------------"
+			 echo "端口号范围1到65535之间的数字。（输入0退出）"
 
 				# 提示用户输入新的 SSH 端口号
-				read -e -p "请输入新的 SSH 端口号: " new_port
+			 read -e -p "请输入新的 SSH 端口号: " new_port
 
 				# 判断端口号是否在有效范围内
-				if [[ $new_port =~ ^[0-9]+$ ]]; then  # 检查输入是否为数字
-					if [[ $new_port -ge 1 && $new_port -le 65535 ]]; then
-						send_stats "SSH端口已修改"
-						new_ssh_port
-					elif [[ $new_port -eq 0 ]]; then
-						send_stats "退出SSH端口修改"
-						break
-					else
-						echo "端口号无效，请输入1到65535之间的数字。"
-						send_stats "输入无效SSH端口"
-						break_end
-					fi
-				else
-					echo "输入无效，请输入数字。"
-					send_stats "输入无效SSH端口"
-					break_end
-				fi
-			done
-			  ;;
-		  4)
-			set_dns_ui
-			  ;;
+			 if [[ $new_port =~ ^[0-9]+$ ]]; then  # 检查输入是否为数字
+			 if [[ $new_port -ge 1 && $new_port -le 65535 ]]; then
+			 send_stats "SSH端口已修改"
+			 new_ssh_port
+			 elif [[ $new_port -eq 0 ]]; then
+			 send_stats "退出SSH端口修改"
+			 break
+			 else
+			 echo "端口号无效，请输入1到65535之间的数字。"
+			 send_stats "输入无效SSH端口"
+			 break_end
+			 fi
+			 else
+			 echo "输入无效，请输入数字。"
+			 send_stats "输入无效SSH端口"
+			 break_end
+			 fi
+			 done
+			 ;;
+		7)
+			 root_use
+			 send_stats "设置虚拟内存"
+			 while true; do
+			 clear
+			 echo "设置虚拟内存"
+			 local swap_used=$(free -m | awk 'NR==3{print $3}')
+			 local swap_total=$(free -m | awk 'NR==3{print $2}')
+			 local swap_info=$(free -m | awk 'NR==3{used=$3; total=$2; if (total == 0) {percentage=0} else {percentage=used*100/total}; printf "%dM/%dM (%d%%)", used, total, percentage}')
+             echo -e "当前虚拟内存: ${gl_huang}$swap_info${gl_bai}"
+			 echo "------------------------"
+			 echo "1. 分配1024M         2. 分配2048M         3. 分配4096M         4. 自定义大小"
+			 echo "------------------------"
+			 echo "0. 返回上一级选单"
+			 echo "------------------------"
+			 read -e -p "请输入你的选择: " choice
+             case "$choice" in
+			 1)
+			 send_stats "已设置1G虚拟内存"
+			 add_swap 1024
+             ;;
+			 2)
+			 send_stats "已设置2G虚拟内存"
+			 add_swap 2048
+             ;;
+			 3)
+			 send_stats "已设置4G虚拟内存"
+			 add_swap 4096
+             ;;
+             4)
+			 read -e -p "请输入虚拟内存大小（单位M）: " new_swap
+			 add_swap "$new_swap"
+			 send_stats "已设置自定义虚拟内存"
+			 ;;
+
+			 *)
+			 break
+			 ;;
+			 esac
+			 done
+			 ;;
 		  8)
-			dd_xitong
-			  ;;
-
-		  5)
-			root_use
-			send_stats "设置v4/v6优先级"
-			while true; do
-				clear
-				echo "设置v4/v6优先级"
-				echo "------------------------"
-				local ipv6_disabled=$(sysctl -n net.ipv6.conf.all.disable_ipv6)
-
-				if [ "$ipv6_disabled" -eq 1 ]; then
-					echo -e "当前网络优先级设置: ${gl_huang}IPv4${gl_bai} 优先"
-				else
-					echo -e "当前网络优先级设置: ${gl_huang}IPv6${gl_bai} 优先"
-				fi
-				echo ""
-				echo "------------------------"
-				echo "1. IPv4 优先          2. IPv6 优先          3. IPv6 修复工具"
-				echo "------------------------"
-				echo "0. 返回上一级选单"
-				echo "------------------------"
-				read -e -p "选择优先的网络: " choice
-
-				case $choice in
-					1)
-						sysctl -w net.ipv6.conf.all.disable_ipv6=1 > /dev/null 2>&1
-						echo "已切换为 IPv4 优先"
-						send_stats "已切换为 IPv4 优先"
-						;;
-					2)
-						sysctl -w net.ipv6.conf.all.disable_ipv6=0 > /dev/null 2>&1
-						echo "已切换为 IPv6 优先"
-						send_stats "已切换为 IPv6 优先"
-						;;
-
-					3)
-						clear
-						bash <(curl -L -s jhb.ovh/jb/v6.sh)
-						echo "该功能由jhb大神提供，感谢他！"
-						send_stats "ipv6修复"
-						;;
-
-					*)
-						break
-						;;
-
-				esac
-			done
-			;;
-		  7)
-			root_use
-			send_stats "设置虚拟内存"
-			while true; do
-				clear
-				echo "设置虚拟内存"
-				local swap_used=$(free -m | awk 'NR==3{print $3}')
-				local swap_total=$(free -m | awk 'NR==3{print $2}')
-				local swap_info=$(free -m | awk 'NR==3{used=$3; total=$2; if (total == 0) {percentage=0} else {percentage=used*100/total}; printf "%dM/%dM (%d%%)", used, total, percentage}')
-
-				echo -e "当前虚拟内存: ${gl_huang}$swap_info${gl_bai}"
-				echo "------------------------"
-				echo "1. 分配1024M         2. 分配2048M         3. 分配4096M         4. 自定义大小"
-				echo "------------------------"
-				echo "0. 返回上一级选单"
-				echo "------------------------"
-				read -e -p "请输入你的选择: " choice
-
-				case "$choice" in
-				  1)
-					send_stats "已设置1G虚拟内存"
-					add_swap 1024
-
-					;;
-				  2)
-					send_stats "已设置2G虚拟内存"
-					add_swap 2048
-
-					;;
-				  3)
-					send_stats "已设置4G虚拟内存"
-					add_swap 4096
-
-					;;
-
-				  4)
-					read -e -p "请输入虚拟内存大小（单位M）: " new_swap
-					add_swap "$new_swap"
-					send_stats "已设置自定义虚拟内存"
-					;;
-
-				  *)
-					break
-					;;
-				esac
-			done
-			;;
-		 
-		 9)
-			root_use
-			send_stats "换时区"
-			while true; do
-				clear
-				echo "系统时间信息"
+			 dd_xitong
+			 ;;		 
+		  9)
+			 root_use
+			 send_stats "换时区"
+			 while true; do
+			 clear
+			 echo "系统时间信息"
 
 				# 获取当前系统时区
-				local timezone=$(current_timezone)
+			 local timezone=$(current_timezone)
 
 				# 获取当前系统时间
-				local current_time=$(date +"%Y-%m-%d %H:%M:%S")
+			 local current_time=$(date +"%Y-%m-%d %H:%M:%S")
 
 				# 显示时区和时间
-				echo "当前系统时区：$timezone"
-				echo "当前系统时间：$current_time"
+			 echo "当前系统时区：$timezone"
+			 echo "当前系统时间：$current_time"
 
-				echo ""
-				echo "时区切换"
-				echo "------------------------"
-				echo "亚洲"
-				echo "1.  中国上海时间             2.  中国香港时间"
-				echo "3.  日本东京时间             4.  韩国首尔时间"
-				echo "5.  新加坡时间               6.  印度加尔各答时间"
-				echo "7.  阿联酋迪拜时间           8.  澳大利亚悉尼时间"
-				echo "9.  泰国曼谷时间"
-				echo "------------------------"
-				echo "欧洲"
-				echo "11. 英国伦敦时间             12. 法国巴黎时间"
-				echo "13. 德国柏林时间             14. 俄罗斯莫斯科时间"
-				echo "15. 荷兰尤特赖赫特时间       16. 西班牙马德里时间"
-				echo "------------------------"
-				echo "美洲"
-				echo "21. 美国西部时间             22. 美国东部时间"
-				echo "23. 加拿大时间               24. 墨西哥时间"
-				echo "25. 巴西时间                 26. 阿根廷时间"
-				echo "------------------------"
-				echo "31. UTC全球标准时间"
-				echo "------------------------"
-				echo "0. 返回上一级选单"
-				echo "------------------------"
-				read -e -p "请输入你的选择: " sub_choice
+			 echo ""
+			 echo "时区切换"
+			 echo "------------------------"
+			 echo "亚洲"
+			 echo "1.  中国上海时间             2.  中国香港时间"
+			 echo "3.  日本东京时间             4.  韩国首尔时间"
+			 echo "5.  新加坡时间               6.  印度加尔各答时间"
+			 echo "7.  阿联酋迪拜时间           8.  澳大利亚悉尼时间"
+			 echo "9.  泰国曼谷时间"
+			 echo "------------------------"
+			 echo "欧洲"
+			 echo "11. 英国伦敦时间             12. 法国巴黎时间"
+			 echo "13. 德国柏林时间             14. 俄罗斯莫斯科时间"
+			 echo "15. 荷兰尤特赖赫特时间       16. 西班牙马德里时间"
+			 echo "------------------------"
+			 echo "美洲"
+			 echo "21. 美国西部时间             22. 美国东部时间"
+			 echo "23. 加拿大时间               24. 墨西哥时间"
+			 echo "25. 巴西时间                 26. 阿根廷时间"
+			 echo "------------------------"
+			 echo "31. UTC全球标准时间"
+			 echo "------------------------"
+			 echo "0. 返回上一级选单"
+			 echo "------------------------"
+			 read -e -p "请输入你的选择: " sub_choice
 
 
-				case $sub_choice in
-					1) set_timedate Asia/Shanghai ;;
-					2) set_timedate Asia/Hong_Kong ;;
-					3) set_timedate Asia/Tokyo ;;
-					4) set_timedate Asia/Seoul ;;
-					5) set_timedate Asia/Singapore ;;
-					6) set_timedate Asia/Kolkata ;;
-					7) set_timedate Asia/Dubai ;;
-					8) set_timedate Australia/Sydney ;;
+			 case $sub_choice in
+			 1) set_timedate Asia/Shanghai ;;
+			 2) set_timedate Asia/Hong_Kong ;;
+			 3) set_timedate Asia/Tokyo ;;
+			 4) set_timedate Asia/Seoul ;;
+			 5) set_timedate Asia/Singapore ;;
+			 6) set_timedate Asia/Kolkata ;;
+			 7) set_timedate Asia/Dubai ;;
+			 8) set_timedate Australia/Sydney ;;
 					9) set_timedate Asia/Bangkok ;;
 					11) set_timedate Europe/London ;;
 					12) set_timedate Europe/Paris ;;
