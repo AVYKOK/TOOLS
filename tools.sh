@@ -1336,8 +1336,9 @@ while true; do
 	echo "------------------------"
 	echo ""
 	echo "1. 国外DNS优化: "
-	echo " v4: 8.8.8.8 8.8.4.4"
-	echo " v6: 2001:4860:4860::8888 2001:4860:4860::8844"
+	echo " HK: 45.207.157.146 166.0.199.207 66.66.66.66"
+	echo " SG: 139.180.133.239"
+	echo " SG: 108.160.138.51"
 	echo "2. 国内DNS优化: "
 	echo " v4: 223.5.5.5 183.60.83.19"
 	echo " v6: 2400:3200::1 2400:da00::6666"
@@ -1348,10 +1349,11 @@ while true; do
 	read -e -p "请输入你的选择: " Limiting
 	case "$Limiting" in
 	  1)
-		local dns1_ipv4="8.8.8.8"
-		local dns2_ipv4="8.8.4.4"
-		local dns1_ipv6="2001:4860:4860::8888"
-                local dns2_ipv6="2001:4860:4860::8844"
+		local dns1_ipv4="45.207.157.146"
+		local dns2_ipv4="166.0.199.207"
+		local dns3_ipv4="66.66.66.66"
+        local dns4_ipv4="139.180.133.239"
+		local dns5_ipv4="108.160.138.51"
 		set_dns
 		send_stats "国外DNS优化"
 		;;
@@ -1489,34 +1491,34 @@ dd_xitong() {
 			echo -e "${gl_hong}注意: ${gl_bai}重装有风险失联，不放心者慎用。重装预计花费15分钟，请提前备份数据。"
 			echo -e "${gl_hui}感谢MollyLau大佬和bin456789大佬的脚本支持！${gl_bai} "
 			echo "------------------------"
-			echo "1. Debian 10"
-                        echo "2. Debian 11"
-			echo "3. Debian 12"
+			echo "1. Debian 13"
+            echo "2. Debian 12"
+			echo "3. Debian 11"
 			echo "------------------------"
-			echo "4. fnos飞牛公测版"
+			echo "4. 飞牛fnos"
 			echo "------------------------"
 			echo "0. 返回上一级选单"
 			echo "------------------------"
 			read -e -p "请选择要重装的系统: " sys_choice
 			case "$sys_choice" in
 			  1)
-				send_stats "重装debian 10"
+				send_stats "重装debian 13"
 				dd_xitong_1
-				bash InstallNET.sh -debian 10
+				bash InstallNET.sh -debian 13
 				reboot
 				exit
 				;;
                           2)
-				send_stats "重装debian 11"
+				send_stats "重装debian 12"
 				dd_xitong_1
-				bash InstallNET.sh -debian 11
+				bash InstallNET.sh -debian 12
 				reboot
 				exit
 				;;
                           3)
-				send_stats "重装debian 12"
+				send_stats "重装debian 11"
 				dd_xitong_1
-				bash InstallNET.sh -debian 12
+				bash InstallNET.sh -debian 11
 				reboot
 				exit
 				;;
@@ -1666,7 +1668,7 @@ linux_bbr() {
 		done
 	else
 		install wget
-		wget --no-check-certificate -O tcpx.sh ${gh_proxy}raw.githubusercontent.com/ylx2016/Linux-NetSpeed/master/tcpx.sh
+		wget --no-check-certificate -O tcpx.sh ${gh_proxy}raw.githubusercontent.com/byJoey/Actions-bbr-v3/main/install.sh
 		chmod +x tcpx.sh
 		./tcpx.sh
 	fi
