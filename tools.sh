@@ -1,5 +1,5 @@
 #!/bin/bash
-sh_v="YYDS"
+sh_v="TOOLS"
 
 gl_hui='\e[37m'
 gl_hong='\033[31m'
@@ -1336,9 +1336,7 @@ while true; do
 	echo "------------------------"
 	echo ""
 	echo "1. 国外DNS优化: "
-	echo " HK: 45.207.157.146 166.0.199.207 66.66.66.66"
-	echo " SG: 139.180.133.239"
-	echo " SG: 108.160.138.51"
+	echo " HK: 45.207.157.146 166.0.199.207"
 	echo "2. 国内DNS优化: "
 	echo " v4: 223.5.5.5 183.60.83.19"
 	echo " v6: 2400:3200::1 2400:da00::6666"
@@ -1351,9 +1349,8 @@ while true; do
 	  1)
 		local dns1_ipv4="45.207.157.146"
 		local dns2_ipv4="166.0.199.207"
-		local dns3_ipv4="66.66.66.66"
-        local dns4_ipv4="139.180.133.239"
-		local dns5_ipv4="108.160.138.51"
+        local dns1_ipv6="45.207.157.146"
+		local dns2_ipv6="166.0.199.207"
 		set_dns
 		send_stats "国外DNS优化"
 		;;
@@ -1982,7 +1979,7 @@ linux_Settings() {
           echo -e "${gl_kjlan}9.   ${gl_bai}系统时区调整"
 	  echo -e "${gl_kjlan}10.  ${gl_bai}修改主机名"
 	  echo -e "${gl_kjlan}11.  ${gl_bai}限流自动关机"
-          echo -e "${gl_kjlan}12.  ${gl_bai}卸载YYDS工具箱"
+          echo -e "${gl_kjlan}12.  ${gl_bai}卸载TOOLS"
 	  echo -e "${gl_kjlan}0.   ${gl_bai}返回主菜单"
 	  echo -e "${gl_kjlan}------------------------${gl_bai}"
 	  read -e -p "请输入你的选择: " sub_choice
@@ -2364,10 +2361,10 @@ linux_Settings() {
 
 		  12)
 			  clear
-			  send_stats "YYDS工具箱"
-			  echo "YYDS工具箱"
+			  send_stats "TOOLS"
+			  echo "TOOLS"
 			  echo "------------------------------------------------"
-			  echo "将彻底卸载YYDS工具箱，不影响你其他功能"
+			  echo "将彻底卸载TOOLS，不影响你其他功能"
 			  read -e -p "确定继续吗？(Y/N): " choice
 
 			  case "$choice" in
@@ -2413,7 +2410,6 @@ echo -e "${gl_kjlan}------------------------${gl_bai}"
 echo -e "${gl_kjlan}1.   ${gl_bai}系统信息查询"
 echo -e "${gl_kjlan}2.   ${gl_bai}系统更新"
 echo -e "${gl_kjlan}3.   ${gl_bai}系统清理"
-
 echo -e "${gl_kjlan}4.   ${gl_bai}BBR管理"
 echo -e "${gl_kjlan}5.   ${gl_bai}Docker管理"
 echo -e "${gl_kjlan}6.   ${gl_bai}WARP管理"
