@@ -1335,12 +1335,9 @@ while true; do
 	cat /etc/resolv.conf
 	echo "------------------------"
 	echo ""
-	echo "1. 国外DNS优化: "
+	echo "1. AKILE流媒体DNS解锁: "
 	echo " HK: 45.207.157.146 166.0.199.207"
-	echo "2. 国内DNS优化: "
-	echo " v4: 223.5.5.5 183.60.83.19"
-	echo " v6: 2400:3200::1 2400:da00::6666"
-	echo "3. 手动编辑DNS配置"
+	echo "2. 手动编辑DNS配置"
 	echo "------------------------"
 	echo "0. 返回上一级选单"
 	echo "------------------------"
@@ -1349,20 +1346,10 @@ while true; do
 	  1)
 		local dns1_ipv4="45.207.157.146"
 		local dns2_ipv4="166.0.199.207"
-        local dns1_ipv6="45.207.157.146"
-		local dns2_ipv6="166.0.199.207"
 		set_dns
-		send_stats "国外DNS优化"
+		send_stats "AKILE流媒体DNS解锁"
 		;;
 	  2)
-		local dns1_ipv4="223.5.5.5"
-		local dns2_ipv4="183.60.83.19"
-		local dns1_ipv6="2400:3200::1"
-		local dns2_ipv6="2400:da00::6666"
-		set_dns
-		send_stats "国内DNS优化"
-		;;
-	  3)
 		install nano
 		nano /etc/resolv.conf
 		send_stats "手动编辑DNS配置"
@@ -1464,22 +1451,6 @@ dd_xitong() {
 		  install wget
 		  dd_xitong_MollyLau
 		}
-
-		dd_xitong_2() {
-		  echo -e "重装后初始用户名: ${gl_huang}Administrator${gl_bai}  初始密码: ${gl_huang}Teddysun.com${gl_bai}  初始端口: ${gl_huang}3389${gl_bai}"
-		  echo -e "按任意键继续..."
-		  read -n 1 -s -r -p ""
-		  install wget
-		  dd_xitong_MollyLau
-		}
-
-		dd_xitong_3() {
-		  echo -e "重装后初始用户名: ${gl_huang}root${gl_bai}  初始密码: ${gl_huang}123@@@${gl_bai}  初始端口: ${gl_huang}22${gl_bai}"
-		  echo -e "按任意键继续..."
-		  read -n 1 -s -r -p ""
-		  dd_xitong_bin456789
-		}
-
 		
 		  while true; do
 			root_use
@@ -1491,8 +1462,6 @@ dd_xitong() {
 			echo "1. Debian 13"
             echo "2. Debian 12"
 			echo "3. Debian 11"
-			echo "------------------------"
-			echo "4. 飞牛fnos"
 			echo "------------------------"
 			echo "0. 返回上一级选单"
 			echo "------------------------"
@@ -1516,14 +1485,6 @@ dd_xitong() {
 				send_stats "重装debian 11"
 				dd_xitong_1
 				bash InstallNET.sh -debian 11
-				reboot
-				exit
-				;;
-			 
-			  4)
-				send_stats "重装飞牛"
-				dd_xitong_3
-				bash reinstall.sh fnos
 				reboot
 				exit
 				;;
