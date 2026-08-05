@@ -1934,13 +1934,13 @@ linux_Settings() {
 	  echo -e "${gl_kjlan}3.   ${gl_bai}开放所有端口"                       
 	  echo -e "${gl_kjlan}4.   ${gl_bai}优化DNS地址"                        
 	  echo -e "${gl_kjlan}5.   ${gl_bai}切换优先ipv4/ipv6"
-          echo -e "${gl_kjlan}6.   ${gl_bai}修改SSH连接端口"
+      echo -e "${gl_kjlan}6.   ${gl_bai}修改SSH连接端口"
 	  echo -e "${gl_kjlan}7.   ${gl_bai}修改虚拟内存大小"
 	  echo -e "${gl_kjlan}8.   ${gl_bai}一键重装系统" 
-          echo -e "${gl_kjlan}9.   ${gl_bai}系统时区调整"
+      echo -e "${gl_kjlan}9.   ${gl_bai}系统时区调整"
 	  echo -e "${gl_kjlan}10.  ${gl_bai}修改主机名"
 	  echo -e "${gl_kjlan}11.  ${gl_bai}限流自动关机"
-          echo -e "${gl_kjlan}12.  ${gl_bai}卸载TOOLS"
+      echo -e "${gl_kjlan}12.  ${gl_bai}卸载TOOLS"
 	  echo -e "${gl_kjlan}0.   ${gl_bai}返回主菜单"
 	  echo -e "${gl_kjlan}------------------------${gl_bai}"
 	  read -e -p "请输入你的选择: " sub_choice
@@ -1965,7 +1965,6 @@ linux_Settings() {
 			  iptables_open
 			  remove iptables-persistent ufw firewalld iptables-services > /dev/null 2>&1
 			  echo "端口已全部开放"
-
 			  ;;
 		  6)
 			root_use
@@ -2010,30 +2009,9 @@ linux_Settings() {
 		  4)
 			set_dns_ui
 			  ;;
-
 		  8)
-
 			dd_xitong
 			  ;;
-		  9)
-			root_use
-			send_stats "新用户禁用root"
-			read -e -p "请输入新用户名（输入0退出）: " new_username
-			if [ "$new_username" == "0" ]; then
-				break_end
-				linux_Settings
-			fi
-
-			useradd -m -s /bin/bash "$new_username"
-			passwd "$new_username"
-
-			echo "$new_username ALL=(ALL:ALL) ALL" | tee -a /etc/sudoers
-
-			passwd -l root
-
-			echo "操作已完成。"
-			;;
-
 
 		  5)
 			root_use
