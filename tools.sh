@@ -2411,11 +2411,11 @@ echo -e "${gl_kjlan}------------------------${gl_bai}"
 echo -e "${gl_kjlan}1.   ${gl_bai}系统信息查询"
 echo -e "${gl_kjlan}2.   ${gl_bai}系统更新"
 echo -e "${gl_kjlan}3.   ${gl_bai}系统清理"
-echo -e "${gl_kjlan}4.   ${gl_bai}基础工具"
-echo -e "${gl_kjlan}5.   ${gl_bai}BBR管理"
-echo -e "${gl_kjlan}6.   ${gl_bai}Docker管理"
-echo -e "${gl_kjlan}7.   ${gl_bai}WARP管理"
-echo -e "${gl_kjlan}8.   ${gl_bai}系统工具"
+
+echo -e "${gl_kjlan}4.   ${gl_bai}BBR管理"
+echo -e "${gl_kjlan}5.   ${gl_bai}Docker管理"
+echo -e "${gl_kjlan}6.   ${gl_bai}WARP管理"
+echo -e "${gl_kjlan}7.   ${gl_bai}系统工具"
 echo -e "${gl_kjlan}------------------------${gl_bai}"
 echo -e "${gl_kjlan}0.   ${gl_bai}退出脚本"
 echo -e "${gl_kjlan}------------------------${gl_bai}"
@@ -2425,13 +2425,13 @@ case $choice in
   1) linux_ps ;;
   2) clear ; send_stats "系统更新" ; linux_update ;;
   3) clear ; send_stats "系统清理" ; linux_clean ;;
-  4) linux_tools ;;
-  5) linux_bbr ;;
-  6) linux_docker ;;
-  7) clear ; send_stats "warp管理" ; install wget
+
+  4) linux_bbr ;;
+  5) linux_docker ;;
+  6) clear ; send_stats "warp管理" ; install wget
 	wget -N https://gitlab.com/fscarmen/warp/-/raw/main/menu.sh ; bash menu.sh [option] [lisence/url/token]
 	;;
-  8) linux_Settings ;;
+  7) linux_Settings ;;
   0) clear ; exit ;;
   *) echo "无效的输入!" ;;
 esac
